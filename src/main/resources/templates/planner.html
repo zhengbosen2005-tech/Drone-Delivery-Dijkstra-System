@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dijkstra Planner</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="page-shell">
+<header class="topbar">
+    <div class="container topbar-inner">
+        <a href="/home" class="brand">
+            <div class="brand-mark">DD</div>
+            <div class="brand-text"><strong>Drone Delivery System</strong><span>Dijkstra Route Planning · Oracle Database</span></div>
+        </a>
+        <nav class="nav-links">
+            <a href="/home">Home</a><a href="/locations">Locations</a><a href="/routes">Routes</a><a href="/deliveries">Deliveries</a><a href="/planner">Dijkstra Planner</a>
+            <span class="user-pill">👤 <span th:text="${session.displayName != null ? session.displayName : session.loginRole}">User</span></span><a href="/logout">Logout</a>
+        </nav>
+    </div>
+</header>
+<main class="container content-shell">
+    <div class="page-heading">
+        <span class="badge">🧠 Dijkstra Algorithm</span>
+        <h1>Shortest Route Planner</h1>
+        <p>Select a start point and destination. The system will search the weighted graph and return the optimal drone route with the minimum distance.</p>
+    </div>
+    <div class="planner-grid">
+        <section class="form-card">
+            <h2>Calculate Shortest Path</h2>
+            <form th:action="@{/calculatePath}" method="post">
+                <div class="form-grid">
+                    <div class="form-group full"><label>Start Location</label><select name="startLocationId" required><option value="">Select start point</option><option th:each="location : ${locations}" th:value="${location.locationId}" th:selected="${selectedStart != null and selectedStart == location.locationId}" th:text="${location.locationName}"></option></select></div>
+                    <div class="form-group full"><label>Destination Location</label><select name="destinationLocationId" required><option value="">Select destination point</option><option th:each="location : ${locations}" th:value="${location.locationId}" th:selected="${selectedDestination != null and selectedDestination == location.locationId}" th:text="${location.locationName}"></option></select></div>
+                </div>
+                <div class="form-actions"><button type="submit" class="btn btn-primary">Run Dijkstra</button><a href="/routes" class="btn btn-ghost">Manage Routes</a></div>
+            </form>
+            <div class="code-panel">dist[source] = 0<br>while queue is not empty:<br>&nbsp;&nbsp;choose node with smallest distance<br>&nbsp;&nbsp;relax each neighboring edge<br>return shortest path</div>
+        </section>
+        <section class="glass-panel light result-panel">
+            <h2>Algorithm Result</h2>
+            <div th:if="${result == null}" class="empty-state">Choose two locations and click <strong>Run Dijkstra</strong> to display the shortest route.</div>
+            <div th:if="${result != null and result.reachable}" class="result-box">
+                <span class="badge">Shortest Path Found</span>
+                <h3 th:text="${result.pathText}">Warehouse A -> Checkpoint B -> Customer F</h3>
+                <p>Total distance: <strong th:text="${#numbers.formatDecimal(result.totalDistance, 1, 2) + ' km'}">15 km</strong></p>
+                <ol class="path-steps"><li th:each="node : ${result.pathNames}" th:text="${node}">Warehouse A</li></ol>
+            </div>
+            <div th:if="${result != null and !result.reachable}" class="alert danger">No available route between the selected locations.</div>
+            <div class="algorithm-note"><h4>Why Dijkstra?</h4><p>All route distances are non-negative. Dijkstra's Algorithm can safely finalize the shortest known node and continue relaxing neighboring routes until the destination is found.</p><p><strong>Time complexity:</strong> O((V + E) log V), where V is the number of locations and E is the number of routes.</p></div>
+        </section>
+    </div>
+</main>
+<footer class="footer"><div class="container">Drone Delivery Dijkstra System · Spring Boot + Oracle</div></footer>
+</body>
+</html>

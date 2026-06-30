@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deliveries</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="page-shell">
+
+<header class="topbar">
+    <div class="container topbar-inner">
+        <a href="/home" class="brand">
+            <div class="brand-mark">DD</div>
+            <div class="brand-text">
+                <strong>Drone Delivery System</strong>
+                <span>Dijkstra Route Planning · Oracle Database</span>
+            </div>
+        </a>
+        <nav class="nav-links">
+            <a href="/home">Home</a>
+            <a href="/locations">Locations</a>
+            <a href="/routes">Routes</a>
+            <a href="/deliveries">Deliveries</a>
+            <a href="/planner">Dijkstra Planner</a>
+            <span class="user-pill">👤 <span th:text="${session.displayName != null ? session.displayName : session.loginRole}">User</span></span>
+            <a href="/logout">Logout</a>
+        </nav>
+    </div>
+</header>
+
+
+<main class="container content-shell">
+    <div class="page-heading"><span class="badge">📦 Delivery Module</span><h1>Delivery Requests</h1><p>Manage package requests and use the planner to calculate the shortest route.</p></div>
+    <div class="toolbar"><a href="/addDelivery" class="btn btn-success">+ Add Delivery</a><a href="/planner" class="btn btn-primary">Calculate Shortest Path</a></div>
+    <section class="table-card"><table><thead><tr><th>ID</th><th>Package</th><th>Start</th><th>Destination</th><th>Date</th><th>Actions</th></tr></thead><tbody>
+    <tr th:each="delivery : ${deliveries}"><td><span class="id-pill" th:text="${delivery.deliveryId}">1</span></td><td><span class="type-pill" th:text="${delivery.packageName}">Medicine</span></td><td th:text="${locationNameMap[delivery.startLocationId]}">Warehouse</td><td th:text="${locationNameMap[delivery.destinationLocationId]}">Customer</td><td th:text="${#dates.format(delivery.requestDate, 'yyyy-MM-dd')}">2026-06-29</td><td class="actions"><a th:href="@{/editDelivery/{id}(id=${delivery.deliveryId})}" class="btn btn-dark small">Edit</a><a th:href="@{/deleteDelivery/{id}(id=${delivery.deliveryId})}" class="btn btn-danger small" onclick="return confirm('Delete this delivery?')">Delete</a></td></tr>
+    </tbody></table></section>
+</main>
+
+<footer class="footer"><div class="container">Drone Delivery Dijkstra System · Spring Boot + Oracle</div></footer>
+</body>
+</html>

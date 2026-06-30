@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Route</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="page-shell">
+
+<header class="topbar">
+    <div class="container topbar-inner">
+        <a href="/home" class="brand">
+            <div class="brand-mark">DD</div>
+            <div class="brand-text">
+                <strong>Drone Delivery System</strong>
+                <span>Dijkstra Route Planning · Oracle Database</span>
+            </div>
+        </a>
+        <nav class="nav-links">
+            <a href="/home">Home</a>
+            <a href="/locations">Locations</a>
+            <a href="/routes">Routes</a>
+            <a href="/deliveries">Deliveries</a>
+            <a href="/planner">Dijkstra Planner</a>
+            <span class="user-pill">👤 <span th:text="${session.displayName != null ? session.displayName : session.loginRole}">User</span></span>
+            <a href="/logout">Logout</a>
+        </nav>
+    </div>
+</header>
+
+
+<main class="container form-shell"><div class="form-layout"><section class="form-info"><span class="badge">🛣️ Route Module</span><h1>Edit Flight Route</h1><p>A route connects two locations and becomes an edge in the weighted graph.</p></section><section class="form-card"><h2>Update Route Form</h2><form action="/updateRoute" method="post"><div class="form-grid"><div class="form-group full"><label>Route ID</label><input type="number" name="routeId" th:value="${route.routeId}" min="1" required readonly></div><div class="form-group full"><label>From Location</label><select name="fromLocationId" required><option value="">Select start point</option><option th:each="location : ${locations}" th:value="${location.locationId}" th:selected="${route != null and route.fromLocationId == location.locationId}" th:text="${location.locationName}"></option></select></div><div class="form-group full"><label>To Location</label><select name="toLocationId" required><option value="">Select destination point</option><option th:each="location : ${locations}" th:value="${location.locationId}" th:selected="${route != null and route.toLocationId == location.locationId}" th:text="${location.locationName}"></option></select></div><div class="form-group full"><label>Distance Cost (km)</label><input type="number" name="distanceKm" th:value="${route.distanceKm}" min="0.1" step="0.1" required></div><div class="form-group full"><label>Risk Level</label><select name="riskLevel"><option value="Low" th:selected="${route != null and route.riskLevel == 'Low'}">Low</option><option value="Medium" th:selected="${route != null and route.riskLevel == 'Medium'}">Medium</option><option value="High" th:selected="${route != null and route.riskLevel == 'High'}">High</option></select></div></div><div class="form-actions"><button type="submit" class="btn btn-success">Save Route</button><a href="/routes" class="btn btn-ghost">Back</a></div></form></section></div></main>
+
+<footer class="footer"><div class="container">Drone Delivery Dijkstra System · Spring Boot + Oracle</div></footer>
+</body>
+</html>

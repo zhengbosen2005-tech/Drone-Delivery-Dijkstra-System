@@ -1,0 +1,48 @@
+<svg width="760" height="520" viewBox="0 0 760 520" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drone delivery route network">
+  <defs>
+    <linearGradient id="g1" x1="61" y1="60" x2="672" y2="451" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#39D9FF"/>
+      <stop offset="0.52" stop-color="#7CFFC8"/>
+      <stop offset="1" stop-color="#7467F0"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#102033"/>
+      <stop offset="1" stop-color="#0A77C7"/>
+    </linearGradient>
+    <filter id="shadow" x="-40" y="-40" width="840" height="600" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#071525" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="760" height="520" rx="38" fill="#F7FBFF" fill-opacity="0.86"/>
+  <path d="M0 88H760M0 176H760M0 264H760M0 352H760M0 440H760M108 0V520M216 0V520M324 0V520M432 0V520M540 0V520M648 0V520" stroke="#BEE8FF" stroke-opacity="0.52" stroke-width="1"/>
+  <g filter="url(#shadow)">
+    <path d="M122 365C205 255 246 282 325 204C410 120 494 147 636 83" stroke="url(#g1)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M122 365C222 383 309 387 426 335C531 288 556 195 636 83" stroke="#A4B7CA" stroke-opacity="0.42" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 14"/>
+    <path d="M229 302L323 204L425 335L548 164" stroke="#18B6F6" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 12"/>
+  </g>
+  <g filter="url(#shadow)">
+    <circle cx="122" cy="365" r="34" fill="url(#g2)"/>
+    <circle cx="122" cy="365" r="43" stroke="#39D9FF" stroke-opacity="0.25" stroke-width="10"/>
+    <circle cx="229" cy="302" r="28" fill="#fff" stroke="#18B6F6" stroke-width="7"/>
+    <circle cx="323" cy="204" r="28" fill="#fff" stroke="#7CFFC8" stroke-width="7"/>
+    <circle cx="425" cy="335" r="28" fill="#fff" stroke="#7467F0" stroke-width="7"/>
+    <circle cx="548" cy="164" r="28" fill="#fff" stroke="#18B6F6" stroke-width="7"/>
+    <circle cx="636" cy="83" r="34" fill="#102033"/>
+    <circle cx="636" cy="83" r="43" stroke="#7CFFC8" stroke-opacity="0.25" stroke-width="10"/>
+  </g>
+  <g font-family="Segoe UI, Arial" font-weight="800" font-size="17" fill="#102033">
+    <text x="86" y="434">Warehouse A</text>
+    <text x="180" y="265">B</text>
+    <text x="286" y="168">C</text>
+    <text x="394" y="395">D</text>
+    <text x="520" y="126">E</text>
+    <text x="581" y="53">Customer F</text>
+  </g>
+  <g transform="translate(324 222) rotate(-18)">
+    <rect x="-26" y="-10" width="52" height="20" rx="10" fill="#071525"/>
+    <circle cx="-42" cy="0" r="15" fill="#18B6F6" fill-opacity=".85"/>
+    <circle cx="42" cy="0" r="15" fill="#18B6F6" fill-opacity=".85"/>
+    <path d="M-8 -24H8L4 -10H-4L-8 -24Z" fill="#7CFFC8"/>
+    <path d="M-8 24H8L4 10H-4L-8 24Z" fill="#7CFFC8"/>
+  </g>
+</svg>

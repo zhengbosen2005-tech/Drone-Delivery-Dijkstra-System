@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Location</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="page-shell">
+
+<header class="topbar">
+    <div class="container topbar-inner">
+        <a href="/home" class="brand">
+            <div class="brand-mark">DD</div>
+            <div class="brand-text">
+                <strong>Drone Delivery System</strong>
+                <span>Dijkstra Route Planning · Oracle Database</span>
+            </div>
+        </a>
+        <nav class="nav-links">
+            <a href="/home">Home</a>
+            <a href="/locations">Locations</a>
+            <a href="/routes">Routes</a>
+            <a href="/deliveries">Deliveries</a>
+            <a href="/planner">Dijkstra Planner</a>
+            <span class="user-pill">👤 <span th:text="${session.displayName != null ? session.displayName : session.loginRole}">User</span></span>
+            <a href="/logout">Logout</a>
+        </nav>
+    </div>
+</header>
+
+
+<main class="container form-shell"><div class="form-layout"><section class="form-info"><span class="badge">📍 Location Module</span><h1>Add New Location</h1><p>Locations are graph vertices in the drone delivery network.</p><div class="feature-list"><div class="feature-item"><div class="feature-icon">V</div><div><h4>Graph Vertex</h4><p>Each location becomes a node used by Dijkstra’s Algorithm.</p></div></div></div></section><section class="form-card"><h2>Location Form</h2><form action="/saveLocation" method="post"><div class="form-grid"><div class="form-group full"><label>Location ID</label><input type="number" name="locationId" th:value="${nextLocationId}" min="1" required ></div><div class="form-group full"><label>Location Name</label><input type="text" name="locationName" value="" placeholder="Warehouse A" required></div><div class="form-group full"><label>Location Type</label><select name="locationType" required><option value="Warehouse">Warehouse</option><option value="Checkpoint">Checkpoint</option><option value="Charging Station">Charging Station</option><option value="Customer">Customer</option></select></div><div class="form-group full"><label>Address / Description</label><input type="text" name="address" value="" placeholder="Central Distribution Center"></div></div><div class="form-actions"><button type="submit" class="btn btn-success">Save Location</button><a href="/locations" class="btn btn-ghost">Back</a></div></form></section></div></main>
+
+<footer class="footer"><div class="container">Drone Delivery Dijkstra System · Spring Boot + Oracle</div></footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Delivery</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="page-shell">
+
+<header class="topbar">
+    <div class="container topbar-inner">
+        <a href="/home" class="brand">
+            <div class="brand-mark">DD</div>
+            <div class="brand-text">
+                <strong>Drone Delivery System</strong>
+                <span>Dijkstra Route Planning · Oracle Database</span>
+            </div>
+        </a>
+        <nav class="nav-links">
+            <a href="/home">Home</a>
+            <a href="/locations">Locations</a>
+            <a href="/routes">Routes</a>
+            <a href="/deliveries">Deliveries</a>
+            <a href="/planner">Dijkstra Planner</a>
+            <span class="user-pill">👤 <span th:text="${session.displayName != null ? session.displayName : session.loginRole}">User</span></span>
+            <a href="/logout">Logout</a>
+        </nav>
+    </div>
+</header>
+
+
+<main class="container form-shell"><div class="form-layout"><section class="form-info"><span class="badge">📦 Delivery Module</span><h1>Add Delivery Request</h1><p>A delivery request stores package details and the source/destination locations.</p></section><section class="form-card"><h2>Delivery Form</h2><form action="/saveDelivery" method="post"><div class="form-grid"><div class="form-group full"><label>Delivery ID</label><input type="number" name="deliveryId" th:value="${nextDeliveryId}" min="1" required ></div><div class="form-group full"><label>Package Name</label><input type="text" name="packageName" value="" placeholder="Medicine Package" required></div><div class="form-group full"><label>Start Location</label><select name="startLocationId" required><option value="">Select start point</option><option th:each="location : ${locations}" th:value="${location.locationId}" th:selected="${delivery != null and delivery.startLocationId == location.locationId}" th:text="${location.locationName}"></option></select></div><div class="form-group full"><label>Destination Location</label><select name="destinationLocationId" required><option value="">Select destination point</option><option th:each="location : ${locations}" th:value="${location.locationId}" th:selected="${delivery != null and delivery.destinationLocationId == location.locationId}" th:text="${location.locationName}"></option></select></div><div class="form-group full"><label>Request Date</label><input type="date" name="requestDate" th:value="${currentDate}"></div></div><div class="form-actions"><button type="submit" class="btn btn-success">Save Delivery</button><a href="/deliveries" class="btn btn-ghost">Back</a></div></form></section></div></main>
+
+<footer class="footer"><div class="container">Drone Delivery Dijkstra System · Spring Boot + Oracle</div></footer>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone Delivery Login</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="hero-shell">
+<main class="container hero">
+    <div class="hero-grid">
+        <section class="hero-copy">
+            <span class="eyebrow">🚁 Dijkstra Route Planning</span>
+            <h1>Drone Delivery Operations Dashboard</h1>
+            <p>Manage delivery nodes, flight corridors and parcel requests, then calculate the shortest delivery path with Dijkstra's Algorithm.</p>
+            <div class="stat-row">
+                <div class="stat-box"><h3>3</h3><span>Oracle database tables</span></div>
+                <div class="stat-box"><h3>CRUD</h3><span>Database management pages</span></div>
+                <div class="stat-box"><h3>Graph</h3><span>Shortest path optimization</span></div>
+            </div>
+        </section>
+        <section class="login-card light">
+            <h2>Mission Control Login</h2>
+            <p class="muted">Default account: <strong>admin</strong> / <strong>123456</strong></p>
+            <div th:if="${error}" class="alert danger" th:text="${error}"></div>
+            <form th:action="@{/doLogin}" method="post" class="form-grid">
+                <div class="form-group full"><label>Username</label><input type="text" name="username" placeholder="admin" required></div>
+                <div class="form-group full"><label>Password</label><input type="password" name="password" placeholder="123456" required></div>
+                <button type="submit" class="btn btn-primary full-width">Enter Dashboard</button>
+            </form>
+            <div class="orbit-card">
+                <div class="orbit-icon">🛰️</div>
+                <div><strong>Role access included</strong><br><span class="muted">Admin and dispatcher can manage data; operator can view data and run route calculation.</span></div>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

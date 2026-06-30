@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locations</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="page-shell">
+
+<header class="topbar">
+    <div class="container topbar-inner">
+        <a href="/home" class="brand">
+            <div class="brand-mark">DD</div>
+            <div class="brand-text">
+                <strong>Drone Delivery System</strong>
+                <span>Dijkstra Route Planning · Oracle Database</span>
+            </div>
+        </a>
+        <nav class="nav-links">
+            <a href="/home">Home</a>
+            <a href="/locations">Locations</a>
+            <a href="/routes">Routes</a>
+            <a href="/deliveries">Deliveries</a>
+            <a href="/planner">Dijkstra Planner</a>
+            <span class="user-pill">👤 <span th:text="${session.displayName != null ? session.displayName : session.loginRole}">User</span></span>
+            <a href="/logout">Logout</a>
+        </nav>
+    </div>
+</header>
+
+
+<main class="container content-shell">
+    <div class="page-heading"><span class="badge">📍 Location Module</span><h1>Delivery Locations</h1><p>Manage warehouses, checkpoints, charging stations and customer delivery points.</p></div>
+    <div class="toolbar"><a href="/addLocation" class="btn btn-success">+ Add Location</a><a href="/planner" class="btn btn-primary">Run Route Planner</a></div>
+    <section class="table-card"><table><thead><tr><th>ID</th><th>Name</th><th>Type</th><th>Address</th><th>Actions</th></tr></thead><tbody>
+    <tr th:each="location : ${locations}"><td><span class="id-pill" th:text="${location.locationId}">1</span></td><td th:text="${location.locationName}">Warehouse A</td><td><span class="type-pill" th:text="${location.locationType}">Warehouse</span></td><td th:text="${location.address}">Address</td><td class="actions"><a th:href="@{/editLocation/{id}(id=${location.locationId})}" class="btn btn-dark small">Edit</a><a th:href="@{/deleteLocation/{id}(id=${location.locationId})}" class="btn btn-danger small" onclick="return confirm('Delete this location?')">Delete</a></td></tr>
+    </tbody></table></section>
+</main>
+
+<footer class="footer"><div class="container">Drone Delivery Dijkstra System · Spring Boot + Oracle</div></footer>
+</body>
+</html>
